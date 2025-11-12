@@ -1,0 +1,271 @@
+/* ======================================================= */
+/* I. การตั้งค่าพื้นฐานและตัวแปรสี CAMT/CMU */
+/* ======================================================= */
+:root {
+    --cmu-purple: #9E76B4;      /* ม่วงดอกรัก (Header, Footer, Accent) */
+    --cmu-green: #286428;       /* เขียวหลัก (CTA Button, Hover) */
+    --camt-accent: #6869ac;     /* ม่วงอมฟ้า/Accent (Headings) */
+    --text-dark: #333333;       
+    --background-light: #f9f9f9; 
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    line-height: 1.6;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    font-family: 'Kanit', Arial, sans-serif; /* ต้องลิงก์ Font Kanit ใน HTML ก่อน */
+}
+
+/* ส่วน Section ทั่วไป */
+section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+h2 {
+    font-size: 2.2em; /* ลดขนาด H2 เล็กน้อยเพื่อให้ดูสะอาดตา */
+    margin-bottom: 30px;
+    color: var(--camt-accent); /* ใช้สีเน้น CAMT */
+}
+
+/* ======================================================= */
+/* II. Header และ Navigation */
+/* ======================================================= */
+header {
+    background: var(--cmu-purple); 
+    color: #fff;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    box-shadow: 0 2px 5px var(--shadow-color);
+    border-bottom: 3px solid var(--cmu-green); /* เพิ่มเส้นเขียวด้านล่าง */
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+nav h1 {
+    font-size: 1.5em;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    padding-bottom: 3px; /* เพื่อให้มีพื้นที่สำหรับเส้นใต้ */
+    transition: color 0.3s, border-bottom 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--cmu-green); /* เน้นด้วยสีเขียว */
+    border-bottom: 3px solid var(--cmu-green); 
+}
+
+/* ======================================================= */
+/* III. ส่วน Hero (เกี่ยวกับฉัน) */
+/* ======================================================= */
+.hero {
+    background: #ffffff; 
+    padding: 80px 20px;
+}
+
+.profile-img img {
+    /* **แก้ไขตรงนี้ครับ** */
+    width: 250px; /* เพิ่มความกว้างเป็น 250 พิกเซล (หรือปรับตามชอบ) */
+    height: 250px; /* เพิ่มความสูงเป็น 250 พิกเซล (ต้องเท่ากันเพื่อรักษารูปทรงวงกลม) */
+    
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); 
+    margin-bottom: 15px;
+    transition: transform 0.3s;
+}
+
+.profile-img img:hover {
+    transform: scale(1.05);
+}
+
+.hero h2 {
+    font-size: 1.8em; /* ชื่อหลัก */
+    margin-top: 5px;
+    margin-bottom: 5px;
+    color: var(--text-dark);
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 10px auto 25px auto;
+    font-size: 1.1em;
+}
+
+.cta-button {
+    display: inline-block;
+    background: var(--cmu-green); 
+    color: #fff;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s, transform 0.2s;
+    font-weight: bold;
+}
+
+.cta-button:hover {
+    background: #398e39;
+    transform: translateY(-2px);
+}
+
+/* ======================================================= */
+/* IV. ส่วนทักษะ (Skills) - ปรับปรุงการจัดกลาง */
+/* ======================================================= */
+.skill-list ul {
+    list-style: none;
+    padding-left: 0; 
+    max-width: 400px; 
+    margin: 0 auto; /* จัดกึ่งกลางรายการทั้งหมดในแนวนอน */
+    
+    /* จัดเรียงเป็นคอลัมน์คู่สำหรับหน้าจอใหญ่ */
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* แบ่งเป็นสองคอลัมน์ */
+    gap: 10px;
+    text-align: left; /* ทำให้ข้อความจัดซ้ายในคอลัมน์ */
+}
+
+.skill-list li {
+    text-align: left; 
+    padding: 5px 10px;
+    background-color: #f0f0f5; /* พื้นหลังสีอ่อน */
+    border-radius: 5px;
+}
+
+/* ======================================================= */
+/* V. ส่วนผลงาน (Portfolio) - แก้ไขขนาดรูปภาพ */
+/* ======================================================= */
+#portfolio {
+    background-color: #fff;
+}
+
+.portfolio-grid {
+    display: grid;
+    /* แต่ละคอลัมน์กว้างอย่างน้อย 300px และขยายเต็มพื้นที่ */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.project-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    border-bottom: 5px solid var(--cmu-purple); 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    text-align: left;
+    padding: 15px;
+
+    /* เพิ่ม Hover Effect ให้ Project Card */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); 
+}
+
+/* **กำหนดขนาดรูปภาพที่นี่** */
+.project-card img {
+    width: 100%;       /* กว้างเต็มพื้นที่ของ project-card */
+    height: 250px;     /* กำหนดความสูงคงที่ (รูปทั้งหมดสูงเท่ากัน) */
+    object-fit: cover; /* ทำให้รูปภาพครอบคลุมพื้นที่โดยไม่บิดเบี้ยว */
+    border-radius: 5px; 
+    margin-bottom: 10px;
+    transition: opacity 0.3s;
+}
+
+.project-card:hover img {
+    opacity: 0.9;
+}
+
+.project-card h3 {
+    color: var(--camt-accent);
+}
+
+.project-card .project-link {
+    display: inline-block;
+    color: var(--cmu-purple); 
+    font-weight: bold;
+    margin-top: 10px;
+    text-decoration: none;
+    border-bottom: 2px dotted var(--cmu-purple);
+}
+
+.project-card .project-link:hover {
+    color: var(--cmu-green);
+    border-bottom-color: var(--cmu-green);
+}
+
+/* ======================================================= */
+/* VI. Footer */
+/* ======================================================= */
+footer {
+    background: var(--cmu-purple); 
+    color: #fff;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 50px;
+}
+
+/* ======================================================= */
+/* VII. Media Query (Responsive Design) */
+/* ======================================================= */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding-bottom: 10px;
+    }
+
+    nav h1 {
+        margin-bottom: 10px;
+    }
+
+    nav ul {
+        margin-top: 0;
+    }
+
+    nav ul li {
+        margin: 0 10px;
+    }
+    
+    .skill-list ul {
+        /* บนมือถือให้กลับมาเป็นคอลัมน์เดียว */
+        grid-template-columns: 1fr;
+    }
+
+    .project-card img {
+        height: 200px; /* ลดความสูงรูปภาพบนมือถือ */
+    }
+}
